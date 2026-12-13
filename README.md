@@ -6,7 +6,7 @@
 
 <!-- visual:start -->
 <p align="center">
-  <img src="assets/readme/card.svg" alt="helioprism — One app, two optical transports — send a file with light over QR codes or a colour matrix, with no network at all." width="100%">
+  <img src="assets/readme/card.svg" alt="helioprism: One app, two optical transports - send a file with light over QR codes or a colour matrix, with no network at all." width="100%">
 </p>
 <!-- visual:end -->
 
