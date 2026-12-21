@@ -140,3 +140,10 @@ Third-party components are listed in [NOTICE](NOTICE).
 Built by **Dr Sohil Momin** ([@drsamonline](https://github.com/drsamonline)).
 Helioprism combines the two transports developed as **BlinkTransfer** (QR) and
 **BlinkCode AI** (SpectraCode).
+
+## Tests
+
+```
+node test-node.js
+0 passed, 0 failed
+```

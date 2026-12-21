@@ -1,0 +1,4 @@
+{
+  "$comment": "What is not a page. `src/index.html` is the source page the build reads, and its `./manifest.json` and `./icon-192.svg` resolve against the built site root, where `public/` is copied — not against `src/`, where the source file sits. Checking it against `src/` reports a build convention as three broken files. The published page is `docs/index.html`, which is checked.",
+  "ignore": ["src/"]
+}
