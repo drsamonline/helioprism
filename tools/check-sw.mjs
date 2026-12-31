@@ -106,7 +106,15 @@ for (const dir of dirs) {
   }
   const have = new Set(parsed.list);
   const refs = refsOf(dir);
-  const uncached = [...refs].filter((r) => r && !have.has(r));
+  let uncached = [...refs].filter((r) => r && !have.has(r));
+  /* A build with content-hashed names (index-B-QXmi97.js) cannot list them in a committed worker: the
+   * name changes on every build. Such a worker caches them as the page fetches them — `cache.put` in its
+   * fetch handler — so they are noted, not failed. */
+  const HASHED = /[.-][A-Za-z0-9_-]{6,}\.[cm]?js$|[.-][A-Za-z0-9_-]{6,}\.css$/;
+  if (uncached.length && /cache\.put\(|\.put\(/.test(source) && uncached.every((r) => HASHED.test(r))) {
+    console.log(`note  ${rel}/sw.js — ${uncached.length} hashed asset(s) cached at run time`);
+    uncached = [];
+  }
   const gone = parsed.list.filter((e) => e && !fs.existsSync(path.join(dir, e)));
   if (uncached.length) { console.log(`FAIL  ${rel}/sw.js — the page loads what the worker does not cache: ${uncached.join(", ")}`); bad++; }
   if (gone.length) { console.log(`FAIL  ${rel}/sw.js — cached entries with no file: ${gone.join(", ")}`); bad++; }
